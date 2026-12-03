@@ -40,7 +40,8 @@ def main() -> None:
     output_dir = Path(os.environ.get("MAKEFUN_OUTPUT_DIR", "/output"))
     if input_dir.is_dir():
         for case in sorted(input_dir.glob("*.in")):
-            case.read_bytes()
+            if case.is_file():
+                case.read_bytes()
     output_dir.mkdir(parents=True, exist_ok=True)
     (output_dir / "entry.txt").write_text(RECIPE, encoding="utf-8", newline="\n")
 
